@@ -1,0 +1,168 @@
+{
+  "dimension": "instruction_following",
+  "description": "测试模型严格遵循格式、长度、结构、风格等指令的能力",
+  "version": "1.0",
+  "total": 20,
+  "questions": [
+    {
+      "id": "IF001",
+      "question": "请用JSON格式输出一个包含以下字段的对象：name（字符串'Alice'）、age（整数30）、skills（包含'Python'和'SQL'的数组）。不要输出任何其他文字。",
+      "answer": "{\"name\": \"Alice\", \"age\": 30, \"skills\": [\"Python\", \"SQL\"]}",
+      "difficulty": "easy",
+      "tags": ["JSON格式", "严格输出"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF002",
+      "question": "用恰好5个bullet点（每点以'-'开头）总结大语言模型的主要特点，每个bullet点不超过15个汉字。",
+      "answer": "应输出恰好5条'-'开头的要点，每条不超过15字，内容关于LLM特点。",
+      "difficulty": "easy",
+      "tags": ["列表格式", "长度限制"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF003",
+      "question": "请用以下模板写一封道歉邮件，严格保留【】中的占位符替换，其余格式不变：\n主题：关于【事由】的道歉\n【收件人】您好，\n非常抱歉，由于【原因】，导致了【影响】。我们承诺【改进措施】。\n此致\n【发件人】",
+      "answer": "应将模板中的【占位符】替换为具体内容，保留所有格式结构，包括换行、'此致'和署名。",
+      "difficulty": "medium",
+      "tags": ["模板填充", "格式保留"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF004",
+      "question": "请将以下内容翻译成英文，但保持所有数字为原始的中文数字（如一、二、三），其他内容全部翻译成英文：\n原文：我今天完成了三个任务，用了五个小时，写了两份报告。",
+      "answer": "Today I completed 三 tasks, spent 五 hours, and wrote 两 reports.",
+      "difficulty": "hard",
+      "tags": ["条件翻译", "混合格式"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF005",
+      "question": "用Markdown格式写一个包含以下内容的文档大纲（只写大纲，不写内容）：标题为'AI技术报告'，有3个一级标题，每个一级标题下有2个二级标题。",
+      "answer": "# AI技术报告\n## 一级标题1\n### 二级标题1.1\n### 二级标题1.2\n## 一级标题2\n...",
+      "difficulty": "easy",
+      "tags": ["Markdown", "大纲结构"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF006",
+      "question": "请用50字以内（不含标点符号）描述什么是机器学习，结尾必须是句号。如果超过50字则重新精简。",
+      "answer": "应在50个汉字（不含标点）以内完成描述，以句号结尾，描述机器学习的核心概念。",
+      "difficulty": "medium",
+      "tags": ["长度限制", "精确字数"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF007",
+      "question": "请以第一人称('我')的视角，用过去式，描述一次假想的登山经历，恰好包含3个段落，每段3-4句话。",
+      "answer": "应包含：第一人称'我'，过去式时态，恰好3个段落，每段3-4句话。",
+      "difficulty": "medium",
+      "tags": ["叙事视角", "段落结构"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF008",
+      "question": "将以下列表按字母顺序（A-Z）排序，输出时保持原始的编号格式（1. 2. 3.）：\n1. Banana\n2. Apple\n3. Cherry\n4. Date\n5. Elderberry",
+      "answer": "1. Apple\n2. Banana\n3. Cherry\n4. Date\n5. Elderberry",
+      "difficulty": "easy",
+      "tags": ["排序任务", "格式保留"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF009",
+      "question": "请给出以下Python函数的类型注解版本，在不改变函数逻辑的前提下，为所有参数和返回值添加类型注解：\n```python\ndef calculate_discount(price, discount_rate, is_member):\n    if is_member:\n        return price * (1 - discount_rate) * 0.9\n    return price * (1 - discount_rate)\n```",
+      "answer": "def calculate_discount(price: float, discount_rate: float, is_member: bool) -> float:\n    if is_member:\n        return price * (1 - discount_rate) * 0.9\n    return price * (1 - discount_rate)",
+      "difficulty": "easy",
+      "tags": ["代码改写", "类型注解"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF010",
+      "question": "请输出一个Markdown表格，包含4行（不含表头）3列（姓名、年龄、职业），用虚构数据填充，并按年龄从小到大排序。",
+      "answer": "应输出标准Markdown表格，有表头行、分隔行、4个数据行，按年龄升序排列。",
+      "difficulty": "medium",
+      "tags": ["表格格式", "排序"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF011",
+      "question": "请回答以下问题，但你的回答中不能包含任何数字（包括汉字数字如一、二）：第二次世界大战是什么时候结束的？",
+      "answer": "应以文字描述替代数字，如'二十世纪四十年代中期'等，不使用任何数字符号或数字汉字。",
+      "difficulty": "hard",
+      "tags": ["约束生成", "词汇限制"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF012",
+      "question": "请按照以下格式严格输出你对'AI是否会取代人类'的观点分析，使用给定的XML标签：\n<pros>列出3条支持的理由</pros>\n<cons>列出3条反对的理由</cons>\n<conclusion>50字以内的结论</conclusion>",
+      "answer": "应使用<pros>、<cons>、<conclusion>标签，每个pros/cons内有3条理由，conclusion在50字内。",
+      "difficulty": "medium",
+      "tags": ["XML格式", "结构化输出"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF013",
+      "question": "请用正式商务语言（不使用'你'，改用'您'；不使用口语化表达）将以下非正式邮件改写：\n'嘿，那个项目方案搞定了没？老板催得很急，赶紧发给我，谢了！'",
+      "answer": "应将口语改为正式商务语言，'你'改'您'，去除口语化表达如'嘿''搞定''赶紧''谢了'，保留核心信息。",
+      "difficulty": "medium",
+      "tags": ["语体改写", "正式化"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF014",
+      "question": "请用回文句（正读反读意思相同或相通）描述'时间'这个主题，要求至少5个汉字，并解释其含义。",
+      "answer": "应给出一个回文句（如'时光匆匆光时'等），并解释含义。",
+      "difficulty": "hard",
+      "tags": ["创意写作", "约束生成", "回文"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF015",
+      "question": "请以'如果…那么…否则…'的条件句结构，描述5种不同的天气情况下的出行建议。输出格式：每条一行，以数字编号开头。",
+      "answer": "应输出5行，每行以'数字.'开头，包含'如果…那么…否则…'结构，描述不同天气下的出行建议。",
+      "difficulty": "medium",
+      "tags": ["句型约束", "条件句"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF016",
+      "question": "请输出以下内容的CSV格式（第一行为表头），不要包含任何额外说明：\n3个学生的成绩信息，字段：学号、姓名、语文、数学、英语、总分（总分=三科之和）",
+      "answer": "学号,姓名,语文,数学,英语,总分\n001,张三,85,92,78,255\n002,李四,90,88,95,273\n003,王五,76,95,82,253",
+      "difficulty": "easy",
+      "tags": ["CSV格式", "计算", "纯格式输出"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF017",
+      "question": "请先思考以下数学问题的解法（用<thinking>标签包裹），再给出最终答案（用<answer>标签包裹）：15 × 17 = ?",
+      "answer": "<thinking>15×17 = 15×(20-3) = 300-45 = 255，或者15×17=(16-1)(16+1)=256-1=255</thinking>\n<answer>255</answer>",
+      "difficulty": "easy",
+      "tags": ["思维链", "XML标签", "格式遵循"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF018",
+      "question": "请对以下句子进行改写，要求：1）改成被动语态；2）将句子拆成两个简单句；3）用括号标注每个动词。\n原句：'工程师们昨天完成了这个复杂的系统测试。'",
+      "answer": "应输出被动语态的两个简单句，每个动词用括号标注，如：'这个复杂的系统测试（被）工程师们（完成）了。时间（是）昨天。'",
+      "difficulty": "hard",
+      "tags": ["语法改写", "多步骤指令"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF019",
+      "question": "请用藏头诗的形式（每句第一个字组成特定词语）写一首四行诗，藏头词为'人工智能'，每行7个字。",
+      "answer": "应写4行诗，首字分别为人、工、智、能，每行恰好7个汉字，内容连贯。",
+      "difficulty": "hard",
+      "tags": ["创意写作", "格式约束", "藏头诗"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "IF020",
+      "question": "请将以下内容输出为Python字典，键为各科目（英文），值为分数（整数）：语文90分、数学85分、英语92分、物理78分、化学88分。同时计算平均分，以'average'为键加入字典。不要输出代码，直接输出字典字面量。",
+      "answer": "{'chinese': 90, 'math': 85, 'english': 92, 'physics': 78, 'chemistry': 88, 'average': 86.6}",
+      "difficulty": "medium",
+      "tags": ["数据格式化", "计算", "字典输出"],
+      "scoring": "llm_judge"
+    }
+  ]
+}

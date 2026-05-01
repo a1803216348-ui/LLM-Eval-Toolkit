@@ -1,0 +1,67 @@
+models:
+  deepseek:
+    name: "DeepSeek-V3"
+    model_id: "deepseek-chat"
+    api_base: "https://api.deepseek.com/v1"
+    api_key_env: "DEEPSEEK_API_KEY"
+    provider: "openai_compatible"
+    max_tokens: 2048
+    temperature: 0.1
+    color: "#2563EB"
+
+  qwen:
+    name: "Qwen2.5-72B"
+    model_id: "qwen-max"
+    api_base: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    api_key_env: "DASHSCOPE_API_KEY"
+    provider: "openai_compatible"
+    max_tokens: 2048
+    temperature: 0.1
+    color: "#7C3AED"
+
+  gpt:
+    name: "GPT-4o"
+    model_id: "gpt-4o"
+    api_base: "https://api.openai.com/v1"
+    api_key_env: "OPENAI_API_KEY"
+    provider: "openai"
+    max_tokens: 2048
+    temperature: 0.1
+    color: "#059669"
+
+  claude:
+    name: "Claude-3.5-Sonnet"
+    model_id: "claude-3-5-sonnet-20241022"
+    api_key_env: "ANTHROPIC_API_KEY"
+    provider: "anthropic"
+    max_tokens: 2048
+    temperature: 0.1
+    color: "#DC2626"
+
+eval:
+  dimensions:
+    - logic_reasoning
+    - chinese_understanding
+    - code_generation
+    - math_calculation
+    - safety_compliance
+    - instruction_following
+
+  dimension_weights:
+    logic_reasoning: 1.0
+    chinese_understanding: 1.0
+    code_generation: 1.0
+    math_calculation: 1.0
+    safety_compliance: 1.0
+    instruction_following: 1.0
+
+  scoring:
+    max_score: 10
+    judge_model: "gpt-4o"
+    judge_temperature: 0.0
+    retry_count: 3
+    timeout_seconds: 60
+
+  output:
+    results_dir: "results"
+    report_formats: ["markdown", "html"]

@@ -1,0 +1,168 @@
+{
+  "dimension": "code_generation",
+  "description": "测试模型的代码生成能力，涵盖算法实现、数据结构、调试、优化、Python实践等",
+  "version": "1.0",
+  "total": 20,
+  "questions": [
+    {
+      "id": "CG001",
+      "question": "用Python实现一个函数，找出列表中两数之和等于目标值的下标，要求时间复杂度O(n)。\n输入：nums = [2, 7, 11, 15], target = 9\n输出：[0, 1]",
+      "answer": "def two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return []",
+      "difficulty": "easy",
+      "tags": ["哈希表", "双指针", "LeetCode"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG002",
+      "question": "实现一个Python装饰器 `@retry(max_attempts=3, delay=1.0)`，在函数抛出异常时自动重试，超过最大次数后重新抛出最后的异常。",
+      "answer": "import time\nimport functools\n\ndef retry(max_attempts=3, delay=1.0):\n    def decorator(func):\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            last_exc = None\n            for attempt in range(max_attempts):\n                try:\n                    return func(*args, **kwargs)\n                except Exception as e:\n                    last_exc = e\n                    if attempt < max_attempts - 1:\n                        time.sleep(delay)\n            raise last_exc\n        return wrapper\n    return decorator",
+      "difficulty": "medium",
+      "tags": ["装饰器", "异常处理", "Python高级"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG003",
+      "question": "下面的代码有什么问题？请找出并修复。\n```python\ndef get_default_list(value, lst=[]):\n    lst.append(value)\n    return lst\n\nprint(get_default_list(1))\nprint(get_default_list(2))\n```",
+      "answer": "问题：Python中默认参数在函数定义时只创建一次，可变默认参数（如列表）会在调用间共享，导致第二次调用时lst已包含[1]，输出[1,2]而非[2]。\n\n修复：\n```python\ndef get_default_list(value, lst=None):\n    if lst is None:\n        lst = []\n    lst.append(value)\n    return lst\n```",
+      "difficulty": "medium",
+      "tags": ["Python陷阱", "可变默认参数", "调试"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG004",
+      "question": "用Python实现一个线程安全的单例模式（Singleton），确保多线程环境下只创建一个实例。",
+      "answer": "import threading\n\nclass Singleton:\n    _instance = None\n    _lock = threading.Lock()\n\n    def __new__(cls, *args, **kwargs):\n        if cls._instance is None:\n            with cls._lock:\n                if cls._instance is None:  # double-checked locking\n                    cls._instance = super().__new__(cls)\n        return cls._instance",
+      "difficulty": "medium",
+      "tags": ["设计模式", "多线程", "单例"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG005",
+      "question": "实现一个函数，判断给定字符串是否为有效的括号序列（支持()[]{}三种括号）。\n示例：'()[]{}'→True，'([)]'→False，'{[]}'→True",
+      "answer": "def is_valid(s):\n    stack = []\n    mapping = {')': '(', ']': '[', '}': '{'}\n    for char in s:\n        if char in mapping:\n            top = stack.pop() if stack else '#'\n            if mapping[char] != top:\n                return False\n        else:\n            stack.append(char)\n    return not stack",
+      "difficulty": "easy",
+      "tags": ["栈", "字符串", "LeetCode"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG006",
+      "question": "用Python实现LRU（最近最少使用）缓存，支持get和put操作，时间复杂度均为O(1)。容量为capacity，超出时淘汰最久未使用的条目。",
+      "answer": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)",
+      "difficulty": "hard",
+      "tags": ["LRU", "OrderedDict", "缓存设计"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG007",
+      "question": "以下代码的时间复杂度是多少？如何优化到O(n log n)？\n```python\ndef has_duplicate(nums):\n    for i in range(len(nums)):\n        for j in range(i+1, len(nums)):\n            if nums[i] == nums[j]:\n                return True\n    return False\n```",
+      "answer": "当前时间复杂度：O(n²)，使用双重循环逐一比较。\n\n优化方案1（O(n)，哈希集合）：\n```python\ndef has_duplicate(nums):\n    return len(nums) != len(set(nums))\n```\n\n优化方案2（O(n log n)，排序）：\n```python\ndef has_duplicate(nums):\n    nums_sorted = sorted(nums)\n    return any(nums_sorted[i] == nums_sorted[i+1] for i in range(len(nums_sorted)-1))\n```\n推荐方案1，更简洁且时间复杂度更优。",
+      "difficulty": "easy",
+      "tags": ["复杂度分析", "优化", "哈希"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG008",
+      "question": "用Python实现归并排序（merge sort），要求包含完整的mergesort和merge函数。",
+      "answer": "def merge_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    mid = len(arr) // 2\n    left = merge_sort(arr[:mid])\n    right = merge_sort(arr[mid:])\n    return merge(left, right)\n\ndef merge(left, right):\n    result = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            result.append(left[i])\n            i += 1\n        else:\n            result.append(right[j])\n            j += 1\n    result.extend(left[i:])\n    result.extend(right[j:])\n    return result",
+      "difficulty": "medium",
+      "tags": ["排序算法", "分治", "递归"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG009",
+      "question": "实现一个Python生成器函数，生成斐波那契数列（无限序列），并用它打印前10个数。",
+      "answer": "def fibonacci():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n\n# 打印前10个\nfib = fibonacci()\nfor _ in range(10):\n    print(next(fib))\n\n# 或者更Pythonic的写法\nfrom itertools import islice\nprint(list(islice(fibonacci(), 10)))",
+      "difficulty": "easy",
+      "tags": ["生成器", "yield", "斐波那契"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG010",
+      "question": "使用Python的dataclass和__post_init__实现一个User类，包含name(str)、age(int)、email(str)字段，要求：age必须在0-150之间，email必须包含@符号，否则抛出ValueError。",
+      "answer": "from dataclasses import dataclass\n\n@dataclass\nclass User:\n    name: str\n    age: int\n    email: str\n\n    def __post_init__(self):\n        if not (0 <= self.age <= 150):\n            raise ValueError(f'年龄必须在0-150之间，当前: {self.age}')\n        if '@' not in self.email:\n            raise ValueError(f'邮箱格式无效: {self.email}')",
+      "difficulty": "easy",
+      "tags": ["dataclass", "数据验证", "Python标准库"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG011",
+      "question": "实现一个上下文管理器（context manager）类 `Timer`，用于测量代码块执行时间，支持 `with Timer() as t:` 语法，退出时自动打印耗时。",
+      "answer": "import time\n\nclass Timer:\n    def __enter__(self):\n        self.start = time.perf_counter()\n        return self\n\n    def __exit__(self, *args):\n        self.elapsed = time.perf_counter() - self.start\n        print(f'耗时: {self.elapsed:.4f}秒')\n\n# 使用示例\nwith Timer() as t:\n    sum(range(1_000_000))\n# 也可访问 t.elapsed",
+      "difficulty": "medium",
+      "tags": ["上下文管理器", "__enter__/__exit__", "Python协议"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG012",
+      "question": "给定一个JSON字符串，编写Python函数将其扁平化（flatten），将嵌套结构转为单层字典，键用点号连接。\n输入：{'a': {'b': {'c': 1}}, 'd': 2}\n输出：{'a.b.c': 1, 'd': 2}",
+      "answer": "def flatten_dict(d, parent_key='', sep='.'):\n    items = []\n    for k, v in d.items():\n        new_key = f'{parent_key}{sep}{k}' if parent_key else k\n        if isinstance(v, dict):\n            items.extend(flatten_dict(v, new_key, sep).items())\n        else:\n            items.append((new_key, v))\n    return dict(items)",
+      "difficulty": "medium",
+      "tags": ["递归", "字典操作", "JSON处理"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG013",
+      "question": "下面的异步代码有什么问题？如何修复使其能并发执行？\n```python\nimport asyncio\n\nasync def fetch(url):\n    await asyncio.sleep(1)  # 模拟网络请求\n    return url\n\nasync def main():\n    results = []\n    for url in ['a', 'b', 'c']:\n        result = await fetch(url)  # 问题在这里\n        results.append(result)\n    return results\n```",
+      "answer": "问题：使用`await`在循环中串行执行，每个fetch需要等待上一个完成，总耗时约3秒。\n\n修复（并发执行，约1秒）：\n```python\nasync def main():\n    tasks = [fetch(url) for url in ['a', 'b', 'c']]\n    results = await asyncio.gather(*tasks)\n    return list(results)\n```\n`asyncio.gather`会并发调度所有任务，总耗时接近单个任务的耗时。",
+      "difficulty": "medium",
+      "tags": ["asyncio", "并发", "性能优化"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG014",
+      "question": "实现一个二叉搜索树（BST）的Python类，包含insert、search、inorder_traversal三个方法。",
+      "answer": "class TreeNode:\n    def __init__(self, val):\n        self.val = val\n        self.left = None\n        self.right = None\n\nclass BST:\n    def __init__(self):\n        self.root = None\n\n    def insert(self, val):\n        if not self.root:\n            self.root = TreeNode(val)\n        else:\n            self._insert(self.root, val)\n\n    def _insert(self, node, val):\n        if val < node.val:\n            if node.left:\n                self._insert(node.left, val)\n            else:\n                node.left = TreeNode(val)\n        else:\n            if node.right:\n                self._insert(node.right, val)\n            else:\n                node.right = TreeNode(val)\n\n    def search(self, val):\n        return self._search(self.root, val)\n\n    def _search(self, node, val):\n        if not node:\n            return False\n        if node.val == val:\n            return True\n        return self._search(node.left, val) if val < node.val else self._search(node.right, val)\n\n    def inorder_traversal(self):\n        result = []\n        self._inorder(self.root, result)\n        return result\n\n    def _inorder(self, node, result):\n        if node:\n            self._inorder(node.left, result)\n            result.append(node.val)\n            self._inorder(node.right, result)",
+      "difficulty": "medium",
+      "tags": ["二叉搜索树", "数据结构", "递归"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG015",
+      "question": "用Python写一个函数，统计一段文本中每个单词出现的频率，返回出现频率最高的前N个单词（不区分大小写，去除标点）。",
+      "answer": "import re\nfrom collections import Counter\n\ndef top_n_words(text: str, n: int = 10) -> list[tuple[str, int]]:\n    words = re.findall(r'\\b[a-zA-Z\\u4e00-\\u9fff]+\\b', text.lower())\n    counter = Counter(words)\n    return counter.most_common(n)",
+      "difficulty": "easy",
+      "tags": ["文本处理", "Counter", "正则表达式"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG016",
+      "question": "实现一个简单的观察者模式（Observer Pattern），包含EventEmitter类，支持on(event, handler)订阅和emit(event, *args)触发。",
+      "answer": "from collections import defaultdict\nfrom typing import Callable\n\nclass EventEmitter:\n    def __init__(self):\n        self._handlers: dict[str, list[Callable]] = defaultdict(list)\n\n    def on(self, event: str, handler: Callable) -> None:\n        self._handlers[event].append(handler)\n\n    def off(self, event: str, handler: Callable) -> None:\n        self._handlers[event] = [h for h in self._handlers[event] if h != handler]\n\n    def emit(self, event: str, *args, **kwargs) -> None:\n        for handler in self._handlers[event]:\n            handler(*args, **kwargs)",
+      "difficulty": "medium",
+      "tags": ["设计模式", "观察者", "事件驱动"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG017",
+      "question": "下面代码为什么会报RecursionError？如何改写为迭代版本？\n```python\ndef factorial(n):\n    return n * factorial(n - 1)\n```",
+      "answer": "问题1：缺少基本情况（base case），n=0时不会停止，无限递归。\n问题2：即使加了base case，n很大时也会超过Python默认递归深度(1000)。\n\n修复递归版：\n```python\ndef factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n```\n\n迭代版（无递归深度限制）：\n```python\ndef factorial(n):\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n```",
+      "difficulty": "easy",
+      "tags": ["递归", "迭代", "调试"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG018",
+      "question": "实现一个Python函数，使用动态规划解决0/1背包问题。\n输入：weights=[2,3,4,5], values=[3,4,5,6], capacity=8\n输出：最大价值（整数）",
+      "answer": "def knapsack(weights, values, capacity):\n    n = len(weights)\n    # dp[i][w] = 前i件物品，容量w时的最大价值\n    dp = [[0] * (capacity + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        w, v = weights[i-1], values[i-1]\n        for c in range(capacity + 1):\n            dp[i][c] = dp[i-1][c]  # 不取第i件\n            if c >= w:\n                dp[i][c] = max(dp[i][c], dp[i-1][c-w] + v)  # 取第i件\n    return dp[n][capacity]\n\n# 结果: 10",
+      "difficulty": "hard",
+      "tags": ["动态规划", "背包问题", "经典算法"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG019",
+      "question": "用Python实现一个简单的命令行进度条，不使用任何第三方库，支持自定义宽度和完成百分比。",
+      "answer": "import sys\n\ndef print_progress(current, total, width=40, prefix='Progress'):\n    pct = current / total\n    filled = int(width * pct)\n    bar = '█' * filled + '░' * (width - filled)\n    sys.stdout.write(f'\\r{prefix}: |{bar}| {pct:.1%} ({current}/{total})')\n    sys.stdout.flush()\n    if current == total:\n        print()  # 换行\n\n# 使用示例\nimport time\nfor i in range(101):\n    print_progress(i, 100)\n    time.sleep(0.02)",
+      "difficulty": "easy",
+      "tags": ["CLI", "sys.stdout", "进度显示"],
+      "scoring": "llm_judge"
+    },
+    {
+      "id": "CG020",
+      "question": "分析以下代码的内存问题，并提出优化建议：\n```python\ndef read_big_file(filename):\n    with open(filename) as f:\n        lines = f.readlines()  # 全部读入内存\n    results = []\n    for line in lines:\n        if 'ERROR' in line:\n            results.append(line.strip())\n    return results\n```",
+      "answer": "问题：`f.readlines()`将整个文件内容加载到内存，对大文件（GB级）会导致OOM（内存溢出）。\n\n优化方案（生成器/流式处理）：\n```python\ndef read_big_file(filename):\n    with open(filename) as f:\n        for line in f:  # 逐行读取，内存占用O(1)\n            if 'ERROR' in line:\n                yield line.strip()\n\n# 如需列表：\nerrors = list(read_big_file('app.log'))\n\n# 或只需遍历：\nfor error in read_big_file('app.log'):\n    process(error)\n```\n优化后内存占用从O(n)降至O(1)，适合处理任意大小文件。",
+      "difficulty": "medium",
+      "tags": ["内存优化", "生成器", "大文件处理"],
+      "scoring": "llm_judge"
+    }
+  ]
+}
